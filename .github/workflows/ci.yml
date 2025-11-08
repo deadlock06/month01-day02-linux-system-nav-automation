@@ -1,0 +1,21 @@
+name: Day2 CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up environment
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y procps # for ps on some runners
+
+      - name: Run system report + tests
+        run: |
+          chmod +x scripts/*.sh tests/*.sh
+          ./scripts/system_report.sh > reports/ci_report.txt
+          bash tests/validate_report.sh
+
